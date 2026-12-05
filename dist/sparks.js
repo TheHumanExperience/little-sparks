@@ -728,12 +728,14 @@ function hardKillerModel(d, v = 2) {
 }
 // A Killer Six game keeps the generator it was started with: no `hard` = legacy,
 // hard 1 = the first Tricky generator, hard 2 = hardKillerModel v2, hard 3 = softKillerModel.
+// Cached per seed and generator: Tricky builds can take half a second, and the card rebuilds on every view.
+const KILLER_CACHE = new Map();
 function savedKiller(d, s) {
-  if (difficulty === 2 && s.values && !s.hard) return legacyKillerModel(d, 2);
-  if (difficulty === 2 && s.values && s.hard === 1) return hardKillerModel(d, 1);
-  if (difficulty === 2 && s.values && s.hard === 2) return hardKillerModel(d, 2);
-  if (difficulty === 2) s.hard = 3;
-  return killerSixModel(d);
+  let gen = "l" + difficulty;
+  if (difficulty === 2) gen = s.values && !s.hard ? 0 : s.values && (s.hard === 1 || s.hard === 2) ? s.hard : (s.hard = 3);
+  const key = puzzleSeed(d) + "|" + gen;
+  if (!KILLER_CACHE.has(key)) KILLER_CACHE.set(key, gen === 0 ? legacyKillerModel(d, 2) : gen === 1 || gen === 2 ? hardKillerModel(d, gen) : killerSixModel(d));
+  return KILLER_CACHE.get(key);
 }
 // v3, a little kinder: the v2 grid plus up to KILLER_SOFT_EXTRA more givens, each the open cell
 // (first in seeded order on ties) that lets naked singles fill the most other cells. Stops early

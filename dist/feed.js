@@ -68,6 +68,14 @@ function clearPuzzle(store, d, i) {
   } else delete games[i];
   return { key, i, prev: prev === undefined ? undefined : JSON.parse(JSON.stringify(prev)) };
 }
+/* Forgets saved days the archive can no longer show (a week of margin for a wrong clock), so the
+   save that persist() rewrites on every move stops growing. Returns true when something was removed. */
+function pruneProgress(store, from = today()) {
+  const oldest = feedDate(FEED_DAYS - 1 + 7, from);
+  let gone = false;
+  for (const k of Object.keys(store)) if (/^\d{4}-\d{2}-\d{2}/.test(k) && k.slice(0, 10) < oldest) { delete store[k]; gone = true; }
+  return gone;
+}
 const feedCount = (d) => feedOrder(difficulty, d).filter((i) => feedDone(d, i)).length;
 /* The next card that doesn't count as solved yet, in feed order (today first, then older days), after
    the card (d, i), wrapping round to today. Without a card it starts at today's first card. Returns
@@ -655,6 +663,7 @@ if (document.getElementById?.("feed")) {
     rebuild(live?.dataset.day, live ? +live.dataset.idx : undefined);
   }, 30000);
 
+  if (pruneProgress(all)) persist();
   refreshSound();
   rebuild();
 }

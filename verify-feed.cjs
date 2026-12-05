@@ -156,6 +156,10 @@ for (const lv of [0, 1, 2]) {
 all[progressKey(d)].games[7] = { done: true };
 if (feedCount(d) !== 4) fail("old Starlines saves must not count or break");
 if (Object.entries(all[progressKey(d)].games).filter(([i, g]) => +i < 5 && g.done).length !== 2) fail("legacy 5-game count changed");
+// Saved days older than the archive (plus a week of margin) are forgotten; nothing else is touched.
+{ const st = { "2026-12-05": 1, "2026-11-05-level-2": 1, "2026-10-29-level-0": 1, "2026-10-28": 1, "2026-10-30-refresh-1": 1, "2025-01-01-level-2": 1, other: 1 };
+  if (!pruneProgress(st, "2026-12-05") || Object.keys(st).sort().join() !== "2026-10-29-level-0,2026-10-30-refresh-1,2026-11-05-level-2,2026-12-05,other") fail("pruneProgress kept or dropped the wrong days: " + Object.keys(st));
+  if (pruneProgress(st, "2026-12-05")) fail("pruneProgress must report nothing removed on a second run"); }
 feedOrder(0).length + "/" + feedOrder(1).length + "/" + feedOrder(2).length + " cards (Gentle/Medium/Tricky) × " + FEED_DAYS + " days";
 `, context);
 if (!fs.readFileSync("dist/feed.js", "utf8").includes("For every mom doing the thinking for two")) throw Error("note card message missing");

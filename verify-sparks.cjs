@@ -108,6 +108,10 @@ difficulty = 2;
   // Games started on the first Tricky generator (hard: 1) keep their puzzle.
   const v1 = { values: hardKillerModel(d, 1).givens.slice(), hard: 1 };
   if (JSON.stringify(savedKiller(d, v1)) !== JSON.stringify(hardKillerModel(d, 1)) || v1.hard !== 1) fail("hard v1 killer save changed");
+  // Built once per seed and generator; another level on the same day gets its own puzzle.
+  if (savedKiller(d, {}) !== savedKiller(d, {})) fail("killer model must be cached");
+  difficulty = 1; const med = savedKiller(d, {}), medWant = JSON.stringify(legacyKillerModel(d, 1)); difficulty = 2;
+  if (JSON.stringify(med) !== medWant || med === savedKiller(d, {})) fail("killer cache must keep levels apart");
   if (sixCount(hardKillerModel(d, 1).givens, hardKillerModel(d, 1).cages) !== 1) fail("hard v1 killer not unique"); }
 // Gardens started on the first generator keep their puzzle; new ones use the harder one.
 { const d = "2026-05-04", old = { mirrors: { 7: "/" } }, done = { done: true, mirrors: {} }, fresh = {};

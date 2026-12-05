@@ -71,6 +71,7 @@ Indices 5 and 15 retire from 2026-11-21 and, like 7, are never reused. Their cod
 - Levels are 0 Gentle, 1 Medium, 2 Tricky (`little-sparks-difficulty`). Progress lives in `little-sparks-v1` as `all[progressKey(d)].games[i]`. Medium uses the bare date as its key; the other levels use `d-level-N`.
 - The leaderboard lives in `little-sparks-leaderboard-v1`: `{id, name, synced, asked, sent, queue}`. Names are saved only through `join_or_create(p_from, p_name)`: a name matching another player (ignoring case and spaces) switches this device to that id, keeping `queue`/`sent`. Schema changes: `supabase/schema.sql` (safe to re-run), and a one-time wipe in `supabase/reset.sql`. Points (1/3/5) come only from feed.js's first-solve branch (`lbSolved`), never from reveals or replays.
 - Rewards live in `little-sparks-rewards-v1`: `{muted, flow, stickers, reveals:{date, used:[[],[],[]]}}`.
+- On load, the feed forgets `little-sparks-v1` days older than the archive plus a week (`pruneProgress` in feed.js); nothing reads them, and `persist()` rewrites the whole save on every move.
 - Never rename keys or change the meaning of saved fields. Migrate by reading old shapes, for example:
   - Story Shuffle `order`.
   - The legacy Killer save without `hard`, and Tricky Killer saves with `hard: 1` (first Tricky generator) or `hard: 2` (`hardKillerModel` v2); new games save `hard: 3` (`softKillerModel`).
