@@ -216,7 +216,7 @@ function lbInit() {
       if (my !== ticket) return;
       list.innerHTML = rows?.length
         ? rows.map((r) => `<li class="${r.is_me ? "me" : ""}"${r.is_me ? ' aria-current="true"' : ""}><span class="lbrank">${+r.rank}</span><span class="lbname">${lbEsc(r.name)}${r.is_me ? " <small>(you)</small>" : ""}</span><b>${+r.points}</b></li>`).join("")
-        : `<li class="lbmsg">No points yet ${period === "day" ? "today" : `this ${period}`}. Solve a puzzle to get on the board!</li>`;
+        : `<li class="lbmsg">No points yet ${period === "day" ? "today" : `this ${period}`}. Solve a puzzle to get on the board.</li>`;
     } catch {
       if (my === ticket) list.innerHTML = `<li class="lbmsg">Can't reach the leaderboard right now. Your points are kept and will sync later.</li>`;
     }

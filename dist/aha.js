@@ -1206,7 +1206,7 @@ function ahaRender(i) {
   const slot = AHA_SLOTS.indexOf(i), m = ahaModel(day, slot), s = state(i), cat = AHA_CATS[m.cat];
   s.aha ||= 1;
   persist();
-  $("#rules").textContent = `Logical reasoning · ${m.kind === "number" ? "Type your answer, no options to lean on." : m.kind === "equation" ? "Type the true equation after your one move." : "Pick the one right answer."}`;
+  $("#rules").textContent = `${m.kind === "number" ? "Type your answer, no options to lean on." : m.kind === "equation" ? "Type the true equation after your one move." : "Pick the one right answer."}`;
   const label = (v) => (m.numeric ? `${m.pre || ""}${Number(v).toLocaleString("en-IN")}${m.unit ? (/^[%°]$/.test(m.unit) ? "" : " ") + m.unit : ""}` : v);
   const board = m.svg ? `<div class="ahamatch" role="img" aria-label="Matchsticks: ${m.shows}">${m.svg}</div>` : "";
   const table = m.table ? `<div class="ahatable"><table><thead><tr>${m.table.head.map((h) => `<th scope="col">${h}</th>`).join("")}</tr></thead><tbody>${m.table.rows.map((row) => `<tr>${row.map((c, k) => (k ? `<td>${c}</td>` : `<th scope="row">${c}</th>`)).join("")}</tr>`).join("")}</tbody></table></div>` : "";
@@ -1218,7 +1218,7 @@ function ahaRender(i) {
       : m.kind === "equation"
       ? `<label class="ahaentry eq"><span class="visually-hidden">The equation after your move</span><input id="ahaInput" type="text" inputmode="text" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="done" value="${s.answer ?? ""}" ${done ? "disabled" : ""} placeholder="e.g. 4 + 5 = 9"></label><p class="ahaeqhint">Type the whole new equation with + − =. Spaces don't matter.</p>`
       : `<label class="ahaentry"><span class="visually-hidden">Your answer</span><input id="ahaInput" type="text" inputmode="${m.a < 0 || m.unit === "%" ? "text" : "numeric"}" autocomplete="off" enterkeyhint="done" value="${s.answer ?? ""}" ${done ? "disabled" : ""} placeholder="Your answer">${m.unit ? `<span>${m.unit}</span>` : ""}</label>`.replace("<input", `${m.pre ? `<span>${m.pre}</span>` : ""}<input`);
-    $("#board").innerHTML = `<p class="ahabadge" title="Aha cards solved in this category">✦ ${cat.type} · ${skill} solved</p><p class="ahaintro">${m.intro}</p>${board}${table}${clues}<h3 class="ahaask">${m.ask}</h3>${answer}`;
+    $("#board").innerHTML = `<p class="ahabadge">${skill} solved in this category</p><p class="ahaintro">${m.intro}</p>${board}${table}${clues}<h3 class="ahaask">${m.ask}</h3>${answer}`;
     $("#board").querySelectorAll("[data-aha]").forEach((b) => (b.onclick = () => {
       if (s.done) return;
       s.answer = m.options[+b.dataset.aha];

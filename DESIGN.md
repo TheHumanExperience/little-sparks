@@ -37,10 +37,9 @@ typography:
     fontSize: "24px"
     fontWeight: 400
   sheet-title:
-    fontFamily: "Georgia, serif"
-    fontSize: "26px"
+    fontFamily: "Libre Caslon Display, Georgia, serif"
+    fontSize: "28px"
     fontWeight: 400
-    letterSpacing: "1px"
   body:
     fontFamily: "DM Sans, Arial, sans-serif"
     fontSize: "16px"
@@ -56,9 +55,8 @@ typography:
     fontWeight: 600
   label:
     fontFamily: "DM Sans, Arial, sans-serif"
-    fontSize: "11px"
-    fontWeight: 700
-    letterSpacing: "1.2px"
+    fontSize: "13px"
+    fontWeight: 500
 rounded:
   tile: "6px"
   button: "8px"
@@ -201,11 +199,11 @@ A warm, botanical stationery palette: greens and creams at rest, candlelight gol
 - **Display** (400, 34px): Note-card and day-intro headlines such as "A little play." Milestone cards scale this up to 38px and 46px.
 - **Headline** (400, 30px, 26px at 380px wide and below): The puzzle title on every card.
 - **Love Note** (400, 24px): The note card line "For every mom doing the thinking for two", set in the display face. The "Why this exists" sheet ends with "Created with love from Devansh".
-- **Sheet Title** (400, 26px, uppercase, 1px tracking): Headings on bottom sheets, currently set in Georgia.
+- **Sheet Title** (400, 28px, sentence case): Headings on bottom sheets, in the display face like every other title.
 - **Body** (400, 16px; 14–15px with 1.5 line height for puzzle prose): Puzzle text and clues.
 - **Body Small** (400, 13px, 1.55 line height): How-to copy and helper notes.
 - **Control** (600, 13px): Pills and quiet card-foot controls. Solved counts use tabular numerals.
-- **Label** (700, 11px, 1.2px tracking, uppercase): The card eyebrow, for example "05 / 20 · Light".
+- **Label** (500, 13px, sentence case, normal tracking): The card eyebrow, for example "Card 5 · Paths", and the note and day-intro eyebrows. No uppercase, tracked labels anywhere.
 
 ### Named Rules
 
@@ -253,8 +251,8 @@ Soft, unglossy, and pressable, like card stock.
 
 ### Chips and Pills
 
-- **Header pills:** Near-white with a Pencil Line border, 13px semibold. On a new solve, the count pill bumps in Gold Wash for 0.6s.
-- **Badges:** Small pale pills that name the logical reasoning category, 11px with light tracking.
+- **Header pills:** Near-white with a Pencil Line border, 13px semibold. Sound and leaderboard are line icons (18px, 1.5 stroke, `currentColor`, inline SVG in index.html), never emoji; the sound pill shows a bell or a crossed bell from `aria-pressed`. On a new solve, the count pill bumps in Gold Wash for 0.6s.
+- **Counts:** Quiet 13px Margin Note text with tabular figures, for example the Aha "3 solved in this category"; not pills.
 
 ### Cards / Containers
 
@@ -272,7 +270,7 @@ Soft, unglossy, and pressable, like card stock.
 
 ### Navigation
 
-The header holds the lowercase ✳ little sparks wordmark on the left and a row of pills on the right. A 4px flow bar sits on its bottom edge. Pills tighten and the "Today" label drops away on the narrowest phones. The day sheet opens with one primary button, "Next puzzle to play", which names the card it opens; on a solved card the centre foot link reads "Next to play ↓". Day rows count what is solved, never what is left. The wordmark shrinks to 16px at 400px wide and below, and at 380px and below only the ✳ remains, in a 44px tap area with the full name kept for screen readers.
+The header holds the lowercase ✳ little sparks wordmark on the left and a row of pills on the right, with at least 8px between them. On wide screens both line up with the edges of the 560px card. A 4px flow bar sits on its bottom edge. Pills tighten and the "Today" label drops away on the narrowest phones. The day sheet opens with one primary button, "Next puzzle to play", which names the card it opens; on a solved card the centre foot link reads "Next to play ↓". Day rows count what is solved, never what is left; each is a 48px Fresh Sheet row with a 12px radius and a Pencil Line hairline, the count in Margin Note, and a complete day in Sage Tint. The wordmark shrinks to 16px at 400px wide and below, and at 380px and below only the ✳ remains, in a 44px tap area with the full name kept for screen readers.
 
 ### Choice Tiles
 
@@ -318,7 +316,5 @@ A shiny card carries a slow 4s holographic border, the only multicolor treatment
 
 The incumbent code departs from this system in a few places. Treat these as cleanup candidates, not patterns to copy:
 
-- Sheet Title renders in Georgia uppercase while every other title uses Libre Caslon Display.
 - Only three colors exist as CSS variables (`--ink`, `--paper`, `--green`); the rest are hard-coded, and several near-duplicate greens and radii remain.
-- Quiet controls such as Reveal answer and ↺ use #8a9586, about 3.1:1 on Fresh Sheet, below the 4.5:1 target for 12–13px text.
 - The ♡ above the love note uses #b07d5b at about 3.5:1. It is decorative, but it is the closest neighbour to the most important line in the app.

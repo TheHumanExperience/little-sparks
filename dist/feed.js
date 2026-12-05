@@ -505,7 +505,6 @@ if (document.getElementById?.("feed")) {
   function refreshSound() {
     soundPill.setAttribute("aria-pressed", String(!rewards.muted));
     soundPill.setAttribute("aria-label", rewards.muted ? "Sound off. Turn chimes on" : "Sound on. Turn chimes off");
-    soundPill.querySelector("span").textContent = rewards.muted ? "🔕" : "🔔";
   }
   soundPill.onclick = () => {
     rewards.muted = !rewards.muted;
