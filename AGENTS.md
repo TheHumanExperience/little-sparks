@@ -94,4 +94,4 @@ Indices 5 and 15 retire from 2026-11-21 and, like 7, are never reused. Their cod
 ## Workflow
 - Use plain, descriptive commit subjects (see `git log`).
 - Claude Code hooks (`.claude/settings.json`, scripts in `.claude/hooks/`) refuse edits to the generated `dist/ladders.js`/`dist/places.js` and secret keys in `dist/leaderboard-config.js`, and run the matching fast verify check after each edit; the slow checks still need `npm run verify`.
-- Do not push unless asked. Before committing, run `npm run verify` and `npm run smoke`. Use REVIEW.md before handing off.
+- Do not push unless asked. `/deploy` (`.claude/skills/deploy/`) is the push path: checks, commit, push as TheHumanExperience, Pages run link. Before committing, run `npm run verify` and `npm run smoke`. Use REVIEW.md before handing off.
