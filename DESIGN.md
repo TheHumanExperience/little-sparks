@@ -317,4 +317,3 @@ A shiny card carries a slow 4s holographic border, the only multicolor treatment
 The incumbent code departs from this system in a few places. Treat these as cleanup candidates, not patterns to copy:
 
 - Only three colors exist as CSS variables (`--ink`, `--paper`, `--green`); the rest are hard-coded, and several near-duplicate greens and radii remain.
-- The ♡ above the love note uses #b07d5b at about 3.5:1. It is decorative, but it is the closest neighbour to the most important line in the app.
